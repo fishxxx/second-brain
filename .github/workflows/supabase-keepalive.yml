@@ -1,0 +1,19 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    - cron: '17 3 */3 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST endpoint
+        run: |
+          curl --fail --show-error --silent --max-time 15 -w "\nHTTP %{http_code}\n" \
+            "https://pugyhvjsjmdcemuokedd.supabase.co/rest/v1/shoot_workspace?id=eq.second_brain_pengpeng&select=id" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1Z3lodmpzam1kY2VtdW9rZWRkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwODUxNzgsImV4cCI6MjExMDY2MTE3OH0.0sKLPQ6kf_uSBwbFEPWi6p3BupEJ8ii_12JUAQHoJz4" \
+            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1Z3lodmpzam1kY2VtdW9rZWRkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwODUxNzgsImV4cCI6MjExMDY2MTE3OH0.0sKLPQ6kf_uSBwbFEPWi6p3BupEJ8ii_12JUAQHoJz4"
